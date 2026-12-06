@@ -2520,6 +2520,9 @@ html[data-theme="dark"] #terminal :is(#economicFilterPanel,#earningsFilterPanel)
 #terminal .econ-day-nav button{width:20px;padding:5px 0;text-align:center}
 #terminal .econ-day-nav #econToday,#terminal .econ-day-nav #earnToday{text-align:center;width:136px;box-sizing:border-box}
 </style>
+<style>
+.account-bar{display:flex;align-items:center;gap:5px;margin-left:auto;position:relative;color:var(--ink);flex:none;max-width:100%}.account-bar select,.account-bar button{font:inherit;font-size:12px;color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-height:34px}.account-bar select{max-width:180px;min-width:100px}.account-bar button:hover:not(:disabled){border-color:var(--muted)}.account-bar button:disabled{opacity:.35;cursor:default}.account-bar .account-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:50;min-width:165px;padding:5px;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px #0002}.account-menu[hidden]{display:none}.account-bar .account-menu button{display:block;width:100%;text-align:left;border:0;background:transparent}.account-bar .account-menu button:hover:not(:disabled){background:var(--rule2)}.account-bar .account-menu button:last-child{color:#b65a5a}.profile-intro{flex-wrap:wrap}html[data-theme="dark"] .account-bar select,html[data-theme="dark"] .account-bar button,html[data-theme="dark"] .account-menu{color:#ededee;background:#292a2d;border-color:#55565a;color-scheme:dark}html[data-theme="dark"] #sitePrompt .clear-data-verification input{background:#252629;color:#eee;border-color:#67686c} @media(max-width:600px){.account-bar select{max-width:130px}.profile-intro .account-bar{margin-left:auto}}
+</style>
 </head>
 <body>
 <div aria-label="Desktop-only notice" id="twhyt-desktop-only" role="status">
@@ -2547,10 +2550,11 @@ html[data-theme="dark"] #terminal :is(#economicFilterPanel,#earningsFilterPanel)
 <div class="calendar-table-scroll"><div class="econ hdr"><span>Time</span><span class="calendar-icon-col"></span><span>CCY</span><span>Event</span><span>Actual</span><span>Forecast</span><span>Previous</span></div><div id="econRows"></div></div></section><section class="panel calendar-panel"><div class="panelbar"><h3>Earnings calendar</h3><div class="econ-day-nav"><button id="earnPrev" type="button" aria-label="Previous day">‹</button><span id="earnToday"></span><button id="earnNext" type="button" aria-label="Next day">›</button></div><button aria-controls="earningsFilterPanel" aria-expanded="false" class="calendar-filter-btn" onclick="toggleCalendarFilters('earningsFilterPanel',this)" type="button">Filters <span aria-hidden="true">▾</span></button></div><div class="filters dropdown-filters calendar-filter-panel" hidden="" id="earningsFilterPanel"><fieldset class="econ-check-group"><legend>Session</legend><div class="econ-check-options"><label><input type="checkbox" name="earnSession" value="pre" checked> <span>Pre-market</span></label><label><input type="checkbox" name="earnSession" value="post" checked> <span>Post-market</span></label></div></fieldset></div>
 <div class="calendar-table-scroll"><div class="earn hdr"><span>Date</span><span class="calendar-icon-col"></span><span>Company</span></div><div id="earnRows"></div></div></section></div>
 </div></section>
-<section class="view" id="analytics"><div class="ahead"><div class="aheadin"><div><h1>Trading Journal</h1></div><div class="actions">
+<section class="view" id="analytics"><div class="ahead"><div class="aheadin"><div><h1>Trading Journal</h1></div><div class="actions"><div class="account-bar" id="journalAccounts"></div>
 
 <input accept=".csv,.xlsx,.xls" id="csvInput" onchange="importCSV(event)" type="file">
 </input></div></div></div><div class="awrap">
+
 <div class="metrics"><div class="metric"><label>Profit Factor </label><strong id="mPF">—</strong></div><div class="metric"><label>P&amp;L Ratio </label><strong id="mRatio">—</strong></div><div class="metric"><label>Win Rate </label><strong id="mWin">—</strong></div><div class="metric"><label>Trade Expectancy </label><strong id="mExp">—</strong></div></div>
 <div class="agrid"><div><div class="calhead"><h2 id="performanceTitle">September 2026</h2><div class="calendar-controls"><div aria-label="Journal period" class="scope-switch" role="tablist"><button aria-selected="true" class="active" id="monthScopeBtn" onclick="setJournalScope('month')" type="button">Monthly</button><button aria-selected="false" id="yearScopeBtn" onclick="setJournalScope('year')" type="button">Yearly</button></div><div class="mnav" id="monthNav"><button aria-label="Previous month" onclick="shiftMonth(-1)">←</button><div class="month-picker-wrap"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Choose month and year" class="month-picker-trigger" id="monthPickerTrigger" onclick="toggleMonthPicker(event)" type="button"><span id="monthLabel"></span></button><div aria-label="Choose month and year" class="month-popover" id="monthPopover" role="dialog"><div class="month-picker-head"><button aria-label="Previous year" class="month-year-nav" onclick="changePickerYear(-1,event)" type="button">←</button><div class="month-year-control" id="monthYearControl"><button class="month-year-button" id="monthPickerYear" onclick="editPickerYear(event)" type="button"></button><input aria-label="Year" class="month-year-input" id="monthYearInput" max="2200" min="1900" onblur="commitPickerYear()" onkeydown="pickerYearKey(event)" type="number"/></div><button aria-label="Next year" class="month-year-nav" onclick="changePickerYear(1,event)" type="button">→</button></div><div class="month-grid" id="monthGrid"></div></div></div><button aria-label="Next month" onclick="shiftMonth(1)">→</button></div><div class="yearnav" id="yearNav"><button aria-label="Previous year" onclick="shiftYear(-1)">←</button><span id="yearLabel">2026</span><button aria-label="Next year" onclick="shiftYear(1)">→</button></div><div class="journal-settings" id="journalSettings">
 <button aria-controls="journalSettingsMenu" aria-expanded="false" aria-label="Journal settings" class="journal-settings-toggle" id="journalSettingsToggle" onclick="toggleJournalSettings()" type="button"><svg aria-hidden="true" class="journal-cog-icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg">
@@ -2558,7 +2562,7 @@ html[data-theme="dark"] #terminal :is(#economicFilterPanel,#earningsFilterPanel)
 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 1 1 7.04 4.3l.06.06A1.65 1.65 0 0 0 8.92 4a1.65 1.65 0 0 0 1-1.51V2.4a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.12.61.66 1 1.28 1H21a2 2 0 1 1 0 4h-.32c-.62 0-1.16.39-1.28 1z"></path>
 </svg></button>
 <div aria-label="Journal data options" class="journal-settings-menu" id="journalSettingsMenu" role="menu">
-<button onclick="closeJournalSettings();document.getElementById('csvInput').click()" role="menuitem" type="button">Import Data</button>
+<button onclick="closeJournalSettings();if(requireAccount())document.getElementById('csvInput').click()" role="menuitem" type="button">Import Data</button>
 <button onclick="closeJournalSettings();exportTradeData()" role="menuitem" type="button">Export Data</button>
 <div class="journal-settings-separator"></div>
 <button class="journal-settings-danger" onclick="closeJournalSettings();clearAllTradeData()" role="menuitem" type="button">Clear Data</button>
@@ -2574,7 +2578,7 @@ html[data-theme="dark"] #terminal :is(#economicFilterPanel,#earningsFilterPanel)
 <h1 class="course-coming-title"><span>Coming</span> <span>soon.</span></h1>
 </div>
 </section>
-<section class="view" id="profile" aria-label="Trading profile"><div class="profile-shell"><header class="profile-intro"><div class="profile-avatar"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="14.25" r="7"/><path d="M10 38v-3a14 14 0 0 1 28 0v3"/></svg></div><div><h1>Your profile.</h1></div></header><div class="profile-stats"><div><span>Total trades</span><strong id="profileCount">0</strong></div><div><span>Total net P&amp;L</span><strong id="profilePnl">$0</strong></div><div><span>Win rate</span><strong id="profileWin">—</strong></div></div><section class="profile-curve"><h2>Lifetime performance</h2><svg id="profileCurve" viewBox="0 0 1000 250" role="img" aria-label="Cumulative net profit and loss by date"></svg></section><div class="profile-lower"><section class="profile-instruments"><div class="profile-heading"><div><h2>Most traded</h2></div></div><div id="profileRanks" class="profile-ranks"></div></section><section class="profile-outcomes"><h2>Trade outcomes</h2><div class="profile-ring" id="profileRing"><div><strong id="profileRingCount">0</strong><small>trades</small></div></div><div class="profile-legend"><div><i class="profile-won"></i>Wins<strong id="profileWins">0</strong></div><div><i class="profile-lost"></i>Losses<strong id="profileLosses">0</strong></div><div><i class="profile-even"></i>Breakeven<strong id="profileEven">0</strong></div></div></section></div><div class="profile-records"><div><span>Best trading day</span><strong id="profileBestDay">—</strong><small id="profileBestDayDetail"></small></div><div><span>Biggest winner</span><strong id="profileBigWin">—</strong><small id="profileBigWinDetail"></small></div><div><span>Biggest loser</span><strong id="profileBigLoss">—</strong><small id="profileBigLossDetail"></small></div><div><span>Best day of week</span><strong id="profileWeekday">—</strong><small id="profileWeekdayDetail"></small></div></div></div></section></main>
+<section class="view" id="profile" aria-label="Trading profile"><div class="profile-shell"><header class="profile-intro"><div class="profile-avatar"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="14.25" r="7"/><path d="M10 38v-3a14 14 0 0 1 28 0v3"/></svg></div><div><h1>Your profile.</h1></div><div class="account-bar" id="profileAccounts"></div></header><div class="profile-stats"><div><span>Total trades</span><strong id="profileCount">0</strong></div><div><span>Total net P&amp;L</span><strong id="profilePnl">$0</strong></div><div><span>Win rate</span><strong id="profileWin">—</strong></div></div><section class="profile-curve"><h2>Lifetime performance</h2><svg id="profileCurve" viewBox="0 0 1000 250" role="img" aria-label="Cumulative net profit and loss by date"></svg></section><div class="profile-lower"><section class="profile-instruments"><div class="profile-heading"><div><h2>Most traded</h2></div></div><div id="profileRanks" class="profile-ranks"></div></section><section class="profile-outcomes"><h2>Trade outcomes</h2><div class="profile-ring" id="profileRing"><div><strong id="profileRingCount">0</strong><small>trades</small></div></div><div class="profile-legend"><div><i class="profile-won"></i>Wins<strong id="profileWins">0</strong></div><div><i class="profile-lost"></i>Losses<strong id="profileLosses">0</strong></div><div><i class="profile-even"></i>Breakeven<strong id="profileEven">0</strong></div></div></section></div><div class="profile-records"><div><span>Best trading day</span><strong id="profileBestDay">—</strong><small id="profileBestDayDetail"></small></div><div><span>Biggest winner</span><strong id="profileBigWin">—</strong><small id="profileBigWinDetail"></small></div><div><span>Biggest loser</span><strong id="profileBigLoss">—</strong><small id="profileBigLossDetail"></small></div><div><span>Best day of week</span><strong id="profileWeekday">—</strong><small id="profileWeekdayDetail"></small></div></div></div></section></main>
 <footer><div class="footerin"><b>thiswebsitehelpsyoutrade.com</b><span>Educational information only. Nothing on this site constitutes financial advice.</span></div></footer>
 <div class="course-dialog-backdrop" id="courseEnquiryModal" onclick="if(event.target===this)closeCourseEnquiry()" role="presentation"><div aria-labelledby="courseDialogTitle" aria-modal="true" class="course-dialog" role="dialog"><div class="course-dialog-top"><div><div class="course-kicker">Courses &amp; tutelage</div><h2 id="courseDialogTitle">Register your interest</h2></div><button aria-label="Close" class="course-close" onclick="closeCourseEnquiry()" type="button">×</button></div><p id="courseDialogDescription">Tell me a little about what you're looking for.</p><form class="course-form" id="courseEnquiryForm"><label>Your name<input autocomplete="name" id="courseCustomerName" maxlength="100" placeholder="Name" required=""/></label><label>Email address<input autocomplete="email" id="courseCustomerEmail" maxlength="150" placeholder="you@example.com" required="" type="email"/></label><label>Experience level<select id="courseCustomerLevel"><option>Just getting started</option><option>Some experience</option><option>Experienced trader</option></select></label><label>Anything you'd like to mention?<textarea id="courseCustomerMessage" maxlength="1200" placeholder="A little about your goals or questions (optional)"></textarea></label><div class="course-form-actions"><button class="course-button" type="submit">Prepare enquiry</button><button class="course-button outline" onclick="closeCourseEnquiry()" type="button">Cancel</button></div><p class="course-config-note">No message is sent automatically. You'll be able to copy your enquiry and send it using your preferred email service.</p><div aria-live="polite" class="course-confirm" id="courseEnquiryResult"></div></form></div></div>
 <div class="modalbg" id="tradeModal">
@@ -2800,6 +2804,20 @@ document.addEventListener('keydown',function(event){if(event.key!=='Escape')retu
 renderEarningsCalendar();
 
 const TRADE_STORAGE_KEY="e4finance_trades_v1";
+const ACCOUNT_KEY="twhyt-journal-accounts-v1", ACCOUNT_SELECTION="twhyt-journal-selected-v1";
+let journalAccounts=[{id:"legacy",name:"Account 1"}], activeAccount="total";
+try{const a=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"null");if(Array.isArray(a)&&a.length&&a.every(x=>x&&typeof x.id==="string"&&typeof x.name==="string"))journalAccounts=a;}catch(e){}
+function accountKey(base,id=activeAccount){return id==="legacy"?base:base+":"+id}
+function persistAccounts(){try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(journalAccounts));localStorage.setItem(ACCOUNT_SELECTION,activeAccount)}catch(e){siteNotice("Unable to save account settings in this browser.")}}
+function loadAccountNotes(id){try{return JSON.parse(localStorage.getItem(accountKey(DAY_NOTES_STORAGE_KEY,id))||"{}")||{}}catch(e){return {}}}
+function loadScopedNotes(){if(activeAccount!=="total")return loadAccountNotes(activeAccount);const notes={};for(const a of journalAccounts)for(const [date,note] of Object.entries(loadAccountNotes(a.id)))notes[date]=(notes[date]?notes[date]+"\n\n":"")+a.name+": "+note;return notes}
+function renderAccountControls(){for(const id of ["journalAccounts","profileAccounts"]){const root=document.getElementById(id);root.replaceChildren();const select=document.createElement("select");select.setAttribute("aria-label","Trading account");for(const a of [{id:"total",name:"Total"},...journalAccounts]){const option=document.createElement("option");option.value=a.id;option.textContent=a.name;select.append(option)}select.value=activeAccount;select.onchange=()=>switchAccount(select.value);root.append(select);if(id==="profileAccounts")continue;const toggle=document.createElement("button");toggle.type="button";toggle.textContent="⋯";toggle.setAttribute("aria-label","Manage accounts");toggle.setAttribute("aria-expanded","false");const menu=document.createElement("div");menu.className="account-menu";menu.hidden=true;toggle.onclick=()=>{menu.hidden=!menu.hidden;toggle.setAttribute("aria-expanded",String(!menu.hidden))};root.append(toggle,menu);for(const [text,fn,disabled] of [["Add account",()=>accountNameDialog(false),false],["Rename account",()=>accountNameDialog(true),activeAccount==="total"],["Delete account",deleteAccount,activeAccount==="total"]]){const b=document.createElement("button");b.type="button";b.textContent=text;b.disabled=disabled;b.onclick=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");fn()};menu.append(b)}}}
+function closeAccountMenus(){document.querySelectorAll('.account-menu').forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded','false')})}document.addEventListener('click',e=>{if(!e.target.closest('.account-bar'))closeAccountMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAccountMenus()});
+function switchAccount(id){if(id!=="total"&&!journalAccounts.some(a=>a.id===id))return;closeModal();closeJournalSettings();activeAccount=id;persistAccounts();trades=loadLocalTrades();dayNotes=loadScopedNotes();resetSelectedDay();renderAccountControls();refresh();if(typeof renderTradingProfile==="function")renderTradingProfile()}
+function accountNameDialog(rename){const current=journalAccounts.find(a=>a.id===activeAccount);if(rename&&!current)return;let n=1;while(journalAccounts.some(a=>a.name.toLowerCase()===('account '+n)))n++;showSitePrompt('Choose a name for this trading account.',()=>{const clean=input.value.trim();if(rename){current.name=clean;persistAccounts();renderAccountControls();return}const id="a-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);journalAccounts.push({id,name:clean});switchAccount(id)},{title:rename?'Rename account':'Add account',confirmLabel:rename?'Save name':'Create account',danger:false});const wrap=document.createElement('div');wrap.className='clear-data-verification';const input=document.createElement('input');input.type='text';input.maxLength=80;input.value=rename?current.name:'Account '+n;input.setAttribute('aria-label','Account name');wrap.append(input);document.getElementById('sitePromptMessage').after(wrap);const button=document.getElementById('sitePromptConfirm');function validate(){const clean=input.value.trim();button.disabled=!clean||clean.toLowerCase()==='total'||journalAccounts.some(a=>(!rename||a!==current)&&a.name.toLowerCase()===clean.toLowerCase())}input.addEventListener('input',validate);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!button.disabled)resolveSitePrompt(true)});validate();input.focus();input.select()}
+function deleteAccount(){const a=journalAccounts.find(a=>a.id===activeAccount);if(!a)return;showSitePrompt(`Delete ${a.name} and all its trades and notes? This cannot be undone.`,()=>{try{localStorage.removeItem(accountKey(TRADE_STORAGE_KEY,a.id));localStorage.removeItem(accountKey(DAY_NOTES_STORAGE_KEY,a.id))}catch(e){siteNotice("Unable to delete account data.");return}journalAccounts=journalAccounts.filter(x=>x.id!==a.id);if(!journalAccounts.length)journalAccounts=[{id:"legacy",name:"Account 1"}];switchAccount(journalAccounts[0].id)},{title:"Delete account?",confirmLabel:"Delete account"})}
+function requireAccount(){if(activeAccount!=="total")return true;siteNotice("Select an individual account to make changes or import data.");return false}
+
 
 function normaliseTradeSide(value){
   const side=String(value??"").trim().toLowerCase();
@@ -2815,9 +2833,10 @@ function resolveTradeSide(value,size,entry,exit,pnl){
   return "";
 }
 function tradeSideLabel(value){const side=normaliseTradeSide(value);return side?side[0].toUpperCase()+side.slice(1):"-";}
-function loadLocalTrades(){
+function loadLocalTrades(id=activeAccount){
+  if(id==="total")return journalAccounts.flatMap(a=>loadLocalTrades(a.id).map(t=>({...t,accountName:a.name})));
   try{
-    const raw=localStorage.getItem(TRADE_STORAGE_KEY);
+    const raw=localStorage.getItem(accountKey(TRADE_STORAGE_KEY,id));
     if(!raw)return [];
     const parsed=JSON.parse(raw);
     if(!Array.isArray(parsed))return [];
@@ -2829,12 +2848,12 @@ function loadLocalTrades(){
     ).map(t=>({
       date:t.date,
       symbol:String(t.symbol??""),
-      side:resolveTradeSide(t.side,t.size,t.entry,t.exit,t.pnl),
+      side:isStoredAdjustment(t)?"adjustment":resolveTradeSide(t.side,t.size,t.entry,t.exit,t.pnl),
       entry:optionalNumber(t.entry),
       exit:optionalNumber(t.exit),
       size:optionalNumber(t.size),
       pnl:Number(t.pnl),
-      kind:t.kind==="adjustment"?"adjustment":"trade",
+      kind:isStoredAdjustment(t)?"adjustment":"trade",
       importKey:String(t.importKey||"")
     }));
   }catch(err){
@@ -2845,7 +2864,7 @@ function loadLocalTrades(){
 
 function saveLocalTrades(){
   try{
-    localStorage.setItem(TRADE_STORAGE_KEY,JSON.stringify(trades));
+    if(activeAccount!=="total")localStorage.setItem(accountKey(TRADE_STORAGE_KEY),JSON.stringify(trades));
   }catch(err){
     console.warn("Could not save trading journal trades locally.",err);
   }
@@ -2872,8 +2891,8 @@ function resolveSitePrompt(accepted){
   const overlay=document.getElementById('sitePrompt');
   if(!overlay.classList.contains('open'))return;
   overlay.classList.remove('open');
-  overlay.querySelector('.clear-data-verification')?.remove();
-  document.getElementById('sitePromptConfirm').disabled=false;
+  // Keep dialog contents intact throughout the closing transition.
+  // showSitePrompt resets them before the next opening.
   const cb=sitePromptCallback;sitePromptCallback=null;
   if(accepted&&cb)cb();
 }
@@ -2891,7 +2910,7 @@ function closeJournalSettings(){toggleJournalSettings(false)}
 document.addEventListener('click',e=>{if(!e.target.closest('#journalSettings'))closeJournalSettings()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJournalSettings()});
 function clearAllTradeData(){
-  showSitePrompt('This will permanently delete all trades and daily notes. Type CONFIRM to continue',performClearAllTradeData,{title:'Clear all data?',confirmLabel:'Clear data'});
+  showSitePrompt('This will permanently delete every account, all trades and daily notes. A fresh Account 1 will be created. Type CONFIRM to continue',performClearAllTradeData,{title:'Clear all data?',confirmLabel:'Clear data'});
   const message=document.getElementById('sitePromptMessage');
   const verify=document.createElement('div');
   verify.className='clear-data-verification';
@@ -2904,21 +2923,16 @@ function clearAllTradeData(){
   input.focus();
 }
 function performClearAllTradeData(){
-  trades=[];
-  try{localStorage.removeItem(TRADE_STORAGE_KEY)}catch(err){console.warn("Could not clear locally saved trading journal trades.",err)}
-  dayNotes={};
-  try{localStorage.removeItem(DAY_NOTES_STORAGE_KEY)}catch(err){console.warn("Could not clear locally saved journal notes.",err)}
-  dailyNotesInput.value="";
-  dailyNotesSaved.textContent="";
-  resetSelectedDay();
-  refresh();
+  try{for(const key of Object.keys(localStorage)){if(key===TRADE_STORAGE_KEY||key.startsWith(TRADE_STORAGE_KEY+':')||key===DAY_NOTES_STORAGE_KEY||key.startsWith(DAY_NOTES_STORAGE_KEY+':')||key===ACCOUNT_KEY||key===ACCOUNT_SELECTION)localStorage.removeItem(key)}}catch(err){siteNotice('Unable to clear all account data.');return}
+  journalAccounts=[{id:'legacy',name:'Account 1'}];switchAccount('legacy');dailyNotesInput.value='';dailyNotesSaved.textContent='';
 }
 
 const journalToday=new Date();
 let shownMonth=journalToday.getMonth(),shownYear=journalToday.getFullYear(),trades=loadLocalTrades();
 function money(n){return`${n>0?"+":n<0?"-":""}$${Math.abs(n).toLocaleString(undefined,{maximumFractionDigits:2})}`}
 
-function isTradeRecord(t){return !t || t.kind!=="adjustment"}
+function isStoredAdjustment(t){return !!t && (t.kind==="adjustment" || normaliseTradeSide(t.side)==="adjustment" || /^BROKER ADJUSTMENT$/i.test(String(t.symbol??"").trim()) || t.isAdjustment===true || t.adjustment===true || t.recordType==="adjustment" || t.type==="adjustment")}
+function isTradeRecord(t){return !!t && !isStoredAdjustment(t)}
 function closedTrades(a){return a.filter(isTradeRecord)}
 function netPnl(a){return a.reduce((s,x)=>s+(Number(x.pnl)||0),0)}
 function tradedDays(a){return new Set(closedTrades(a).map(x=>x.date)).size}
@@ -3121,7 +3135,7 @@ function renderCal(){
       }
       let k=`${shownYear}-${String(shownMonth+1).padStart(2,"0")}-${String(n).padStart(2,"0")}`,a=dtr(k),p=netPnl(a),tc=closedTrades(a).length;
       week.push(...a);
-      calGrid.insertAdjacentHTML("beforeend",`<div class="day ${a.length?(p>=0?"win":"loss"):""}" data-date="${k}" onclick="event.stopPropagation();selectDay('${k}',this)"><span class="dnum">${n}</span><button type="button" class="day-edit-pencil" aria-label="View or edit day" onclick="event.stopPropagation();openDayEditor()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></button>${a.length?`<span class="dpnl ${p>=0?"pos":"neg"}">${money(p)}</span><span class="dcount">${tc} trade${tc==1?"":"s"}</span>`:""}</div>`);
+      calGrid.insertAdjacentHTML("beforeend",`<div class="day ${tc?(p>=0?"win":"loss"):""}" data-date="${k}" onclick="event.stopPropagation();selectDay('${k}',this)"><span class="dnum">${n}</span><button type="button" class="day-edit-pencil" aria-label="View or edit day" onclick="event.stopPropagation();openDayEditor()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></button>${tc?`<span class="dpnl ${p>=0?"pos":"neg"}">${money(p)}</span><span class="dcount">${tc} trade${tc==1?"":"s"}</span>`:""}</div>`);
     }
     let wp=netPnl(week),wd=tradedDays(week);
     calGrid.insertAdjacentHTML("beforeend",`<div class="wtotal"><div>Week ${weekNo}</div><div class="wpnl ${wp>=0?"pos":"neg"}">${money(wp)}</div><div class="wdays">${wd} day${wd==1?"":"s"} traded</div></div>`);weekNo++;
@@ -3140,8 +3154,8 @@ function renderCal(){
 }
 const DAY_NOTES_STORAGE_KEY="e4finance_day_notes_v1";
 let dayNotes={};
-try{dayNotes=JSON.parse(localStorage.getItem(DAY_NOTES_STORAGE_KEY)||"{}")||{}}catch(e){dayNotes={}}
-function persistDayNotes(){localStorage.setItem(DAY_NOTES_STORAGE_KEY,JSON.stringify(dayNotes))}
+dayNotes=loadScopedNotes();
+function persistDayNotes(){if(activeAccount!=="total")localStorage.setItem(accountKey(DAY_NOTES_STORAGE_KEY),JSON.stringify(dayNotes))}
 function renderDayNote(){
   if(!selectedDayKey){
     dayNotesText.textContent="";
@@ -3154,6 +3168,7 @@ function renderDayNote(){
   dayNotesDisplay.style.display=note?"block":"none";
 }
 function saveCurrentDayNote(){
+  if(!requireAccount())return;
   if(!selectedDayKey)return;
   const note=dailyNotesInput.value.trim();
   if(note)dayNotes[selectedDayKey]=note;else delete dayNotes[selectedDayKey];
@@ -3168,7 +3183,7 @@ function selectDay(k,e){
   document.querySelectorAll(".day").forEach(x=>x.classList.remove("active"));
   e.classList.add("active");
   let a=dtr(k),m=metrics(a),dayTotal=netPnl(a),d=new Date(k+"T12:00");
-  selectedPnl.textContent=money(dayTotal);selectedPnl.className=dayTotal>=0?"pos":"neg";
+  selectedPnl.textContent=closedTrades(a).length?money(dayTotal):"—";selectedPnl.className=closedTrades(a).length?(dayTotal>=0?"pos":"neg"):"";
   selectedDate.textContent=d.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   sTrades.textContent=closedTrades(a).length;
   sWin.textContent=m.win==null?"—":(m.win*100).toFixed(2)+"%";
@@ -3364,6 +3379,7 @@ function renderDayTradeList(){
   dayTradeList.innerHTML=items.map(t=>{const pnl=Number(t.pnl)||0;return `<div class="day-trade-row"><div class="day-trade-primary"><strong>${esc(t.symbol||"-")}</strong><span class="day-trade-side">${esc(tradeSideLabel(t.side))}</span><small>Entry ${tradeNumber(t.entry)} · Exit ${tradeNumber(t.exit)} · Size ${tradeNumber(t.size)}</small></div><div class="day-trade-outcome ${pnl>0?'gain':pnl<0?'loss':'even'}">${money(pnl)}</div><div class="day-trade-actions"><button type="button" onclick="editExistingTrade(${t._i})">Edit</button><button type="button" class="remove" onclick="deleteTrade(${t._i})">Remove</button></div></div>`}).join('');
 }
 function openDayEditor(){
+  if(!requireAccount())return;
   if(!selectedDayKey){siteNotice("Select a day on the calendar first.");return}
   tradeModal.classList.add("open");
   editorTitle.textContent="Trading day · "+new Date(selectedDayKey+"T12:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -3373,9 +3389,11 @@ function openDayEditor(){
 }
 function closeModal(){tradeModal.classList.remove("open")}
 function editExistingTrade(i){
+  if(!requireAccount())return;
   let t=trades[i];editTradeIndex.value=i;tDate.value=t.date;tSymbol.value=t.symbol;tSide.value=normaliseTradeSide(t.side);tSize.value=t.size;tEntry.value=t.entry;tExit.value=t.exit;tPnl.value=t.pnl;saveTradeBtn.textContent="Save changes";document.getElementById("tradeFormHeading").textContent="Edit trade";switchDayTab("add");
 }
 function deleteTrade(i){
+  if(!requireAccount())return;
   const trade=trades[i];
   if(!trade)return;
   showSitePrompt(`Remove ${trade.symbol || 'this'} trade from ${trade.date || 'this day'}? This cannot be undone.`,()=>performDeleteTrade(trade),{title:'Remove trade?',confirmLabel:'Remove trade'});
@@ -3390,6 +3408,7 @@ function performDeleteTrade(trade){
 }
 function saveEditedTrade(e){
   e.preventDefault();
+  if(!requireAccount())return;
   let obj={date:tDate.value,symbol:tSymbol.value.toUpperCase(),side:tSide.value,entry:optionalNumber(tEntry.value),exit:optionalNumber(tExit.value),size:optionalNumber(tSize.value),pnl:+tPnl.value,kind:"trade"};
   let idx=editTradeIndex.value;
   if(idx==="")trades.push(obj);else trades[+idx]=obj;
@@ -3412,6 +3431,8 @@ function cleanImportedSymbol(value){
 }
 
 function importCSV(e){
+  if(!requireAccount()){e.target.value="";return;}
+  const targetAccount=activeAccount;
   let f=e.target.files[0];
   if(!f)return;
 
@@ -3453,7 +3474,7 @@ function importCSV(e){
     return null;
   }
   function utcDateOnly(v){let s=String(v||"").trim();if(!s)return null;let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;let d=new Date(s);if(Number.isNaN(d.getTime()))return null;return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`}
-  function isBrokerAdjustment(summary){return /(commission|funding|financing|admin fee|administration fee|dividend|stock borrowing|guaranteed stop|correction|other adjustment)/i.test(String(summary||""))}
+  function isBrokerAdjustment(summary){return /(commission|funding|financing|admin fee|administration fee|dividend|stock borrowing|guaranteed stop|correction|other adjustment|broker adjustment)/i.test(String(summary||""))}
 
   function processRows(rows){
     if(rows.length<1)return siteNotice("Importing error.");
@@ -3530,14 +3551,14 @@ function importCSV(e){
       const status=statusCol>=0?String(x[statusCol]??"").trim().toLowerCase():"";
       if(status&&/(open|active|pending|partially open)/.test(status)&&!/(closed|all closed)/.test(status)){skipped++;return}
       const isClosedTrade=(!tt||tt==="DEAL")&&(!tt||!summary||summary.toLowerCase().includes("closing trade"));
-      const marketText=String(x[idx.symbol]??"").trim(),isAdjustment=isBrokerAdjustment(summary+" "+marketText);
+      const marketText=String(x[idx.symbol]??"").trim(),isAdjustment=normaliseTradeSide(x[idx.side])==="adjustment"||isBrokerAdjustment(summary+" "+marketText);
       if(!isClosedTrade&&!isAdjustment){skipped++;return}
       let date=(dateUtcCol>=0?utcDateOnly(x[dateUtcCol]):null)||dateCols.map(i=>normaliseDate(x[i],dateOrders.get(i))).find(Boolean);
       let pnl=cleanNum(x[idx.pnl]);if(!date||Number.isNaN(pnl)){skipped++;return}
       const ref=referenceCol>=0?String(x[referenceCol]??"").trim():(uidCol>=0?String(x[uidCol]??"").trim():"");
       const baseKey=[date,ref,marketText,String(x[idx.entry]??""),String(x[idx.exit]??""),String(x[idx.size]??""),pnl,rowNo].join("|");
       if(pnlAlreadyNet&&!isAdjustment)netTradeKeys.add(baseKey);
-      if(isAdjustment){imported.push({date,symbol:(summary||"BROKER ADJUSTMENT").toUpperCase(),side:"adjustment",entry:0,exit:0,size:0,pnl,kind:"adjustment",importKey:baseKey});return}
+      if(isAdjustment){imported.push({date,symbol:(summary||marketText||"BROKER ADJUSTMENT").toUpperCase(),side:"adjustment",entry:0,exit:0,size:0,pnl,kind:"adjustment",importKey:baseKey});return}
       let symbol=cleanImportedSymbol(x[idx.symbol]),entry=cleanNum(x[idx.entry]),exit=cleanNum(x[idx.exit]),rawSize=cleanNum(x[idx.size]);
       const combined=idx.symbol>=0&&headers[idx.symbol]==="futures"?symbol.match(/^(.*?)\s+(Long|Short)(?:\s*[·•]\s*.*)?$/i):null;
       if(combined)symbol=combined[1].trim();
@@ -3565,6 +3586,7 @@ function importCSV(e){
 
   let r=new FileReader();
   r.onload=()=>{
+    if(activeAccount!==targetAccount){siteNotice("Account changed during import. Please select the original account and import again.");return;}
     try{
       let bytes=new Uint8Array(r.result),isZip=bytes.length>4&&bytes[0]===0x50&&bytes[1]===0x4b;
       if(isZip||/\.xls$/i.test(f.name)){
@@ -3602,7 +3624,7 @@ document.addEventListener("click",e=>{
 });
 
 // On initial journal load, keep the visitor's current local month and year.
-
+renderAccountControls();
 refresh();
 </script>
 <script>
@@ -3662,18 +3684,14 @@ function exportTradeData(){
     return;
   }
 
-  const rows = trades.filter(t => {
-    // Export actual trades, not broker adjustment rows used only for net P&L.
-    if(t && (t.isAdjustment || t.adjustment || t.recordType === "adjustment" || t.type === "adjustment")) return false;
-    return true;
-  });
+  const rows = trades.filter(Boolean); // Preserve adjustments for lossless journal exports.
 
   if(!rows.length){
     siteNotice("There are no trades to export.");
     return;
   }
 
-  const headers = ["Date","Symbol","Side","Size","Entry","Exit","P&L"];
+  const headers = ["Date","Symbol","Side","Size","Entry","Exit","P&L",...(activeAccount==="total"?["Account"]:[])];
   const esc = value => {
     const str = value == null ? "" : String(value);
     return /[",\r\n]/.test(str) ? '"' + str.replace(/"/g,'""') + '"' : str;
@@ -3684,11 +3702,11 @@ function exportTradeData(){
     csvRows.push([
       t.date ?? "",
       t.symbol ?? "",
-      t.side ?? "",
+      isStoredAdjustment(t)?"adjustment":(t.side ?? ""),
       t.size ?? "",
       t.entry ?? "",
       t.exit ?? "",
-      t.pnl ?? ""
+      t.pnl ?? "",...(activeAccount==="total"?[t.accountName]:[])
     ].map(esc).join(","));
   });
 
@@ -3698,7 +3716,7 @@ function exportTradeData(){
   const today = new Date();
   const stamp = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
   a.href = url;
-  a.download = `thiswebsitehelpsyoutrade-trades-${stamp}.csv`;
+  a.download = `thiswebsitehelpsyoutrade-trades-${(activeAccount==="total"?"Total":journalAccounts.find(a=>a.id===activeAccount)?.name||"Account").replace(/[^a-z0-9_-]+/gi,"-")}-${stamp}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -3917,7 +3935,7 @@ function renderProfileHistory(){
  for(const [id,t] of [['profileBigWin',win],['profileBigLoss',loss]])record(id,t?money(Number(t.pnl)):'—',t?[t.symbol,validDate(t.date)?dateLabel(t.date):''].filter(Boolean).join(' · '):'',t?Number(t.pnl):0);
  ordered.forEach(([d,p])=>{if(!active.has(d))return;const w=new Date(d+'T00:00:00Z').getUTCDay();const stats=weekdays.get(w)||{total:0,count:0};stats.total+=p;stats.count++;weekdays.set(w,stats)});
  const weekday=[...weekdays].map(([w,stats])=>[w,stats.total/stats.count]).sort((a,b)=>b[1]-a[1])[0];record('profileWeekday',weekday?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][weekday[0]]:'—',weekday?money(weekday[1])+' / day':'',0);
- const svg=el('profileCurve'), ns='http://www.w3.org/2000/svg';svg.replaceChildren();
+ const svg=el('profileCurve'), ns='http://www.w3.org/2000/svg';svg.replaceChildren();svg.onpointermove=null;svg.onpointerleave=null;
  function draw(tag,attrs,text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;svg.append(n);return n;}
  if(!ordered.length){draw('text',{x:500,y:125,'text-anchor':'middle'},'No trading history');return;}
  let sum=0;const values=[0,...ordered.map(([d,p])=>sum+=p)];const lo=Math.min(...values),hi=Math.max(...values),pad=(hi-lo||1)*.1,min=lo-pad,max=hi+pad;
@@ -3925,9 +3943,14 @@ function renderProfileHistory(){
  const x=t=>left+(t-start)/(last-start)*(right-left),y=v=>bottom-(v-min)/(max-min)*(bottom-top);
  for(let i=0;i<=4;i++){const v=min+(max-min)*i/4, yy=y(v);draw('line',{x1:left,x2:right,y1:yy,y2:yy,class:'curve-grid'});draw('text',{x:left-12,y:yy+4,'text-anchor':'end'},money(Math.round(v*100)/100));}
  draw('line',{x1:left,x2:right,y1:y(0),y2:y(0),class:'curve-zero'});
- const pts=[[left,y(0)],...ordered.map(([d],i)=>[x(Date.parse(d)),y(values[i+1])])];const path=pts.map(([a,b],i)=>(i?'L':'M')+a+' '+b).join(' ');
+ const pts=[[left,y(0)],...ordered.map(([d],i)=>[x(Date.parse(d)),y(values[i+1])])];// Rounded visual corners, using quadratic curves around each daily vertex.
+ const path=pts.length<3?'M'+pts.map(p=>p.join(' ')).join(' L'):pts.slice(1,-1).reduce((d,p,i)=>{const prev=pts[i],next=pts[i+2],r=.46;const before=p.map((v,j)=>v+(prev[j]-v)*r),after=p.map((v,j)=>v+(next[j]-v)*r);return d+' L'+before.join(' ')+' Q'+p.join(' ')+' '+after.join(' ');},'M'+pts[0].join(' '))+' L'+pts[pts.length-1].join(' ');
  draw('path',{d:path+' L'+right+' '+y(0)+' L'+left+' '+y(0)+' Z',class:'curve-area'});draw('path',{d:path,class:'curve-line'});
- ordered.forEach(([d],i)=>{const [a,b]=pts[i+1];const dot=draw('circle',{cx:a,cy:b,r:5,class:'curve-hit'});dot.setAttribute('aria-label',dateLabel(d)+' · '+money(values[i+1]))});
+ const hoverDot=draw('circle',{r:2.5,fill:'var(--profile-win)',visibility:'hidden','pointer-events':'none'});
+ const hoverText=draw('text',{'font-size':10,visibility:'hidden','pointer-events':'none',style:'font-size:10px;paint-order:stroke;stroke:var(--white);stroke-width:3px;stroke-linejoin:round'});
+ const hideHover=()=>{hoverDot.setAttribute('visibility','hidden');hoverText.setAttribute('visibility','hidden')};
+ svg.onpointerleave=hideHover;
+ svg.onpointermove=e=>{const matrix=svg.getScreenCTM();if(!matrix)return;const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const local=point.matrixTransform(matrix.inverse());if(local.x<left||local.x>right||local.y<top-10||local.y>bottom+10){hideHover();return;}let i=0;for(let j=1;j<ordered.length;j++)if(Math.abs(pts[j+1][0]-local.x)<Math.abs(pts[i+1][0]-local.x))i=j;const [a]=pts[i+1];const curve=svg.querySelector('.curve-line');let low=0,high=curve.getTotalLength();for(let k=0;k<24;k++){const mid=(low+high)/2;if(curve.getPointAtLength(mid).x<a)low=mid;else high=mid;}const b=curve.getPointAtLength((low+high)/2).y;hoverDot.setAttribute('cx',a);hoverDot.setAttribute('cy',b);hoverDot.setAttribute('visibility','visible');hoverText.setAttribute('x',a>right-145?a-7:a+7);hoverText.setAttribute('y',b<top+18?b+15:b-8);hoverText.setAttribute('text-anchor',a>right-145?'end':'start');hoverText.textContent=money(values[i+1]);hoverText.setAttribute('visibility','visible');};
  draw('text',{x:left,y:242},dateLabel(ordered[0][0]));if(ordered.length>1)draw('text',{x:right,y:242,'text-anchor':'end'},dateLabel(ordered[ordered.length-1][0]));
 }
 
@@ -3940,7 +3963,7 @@ function renderTradingProfile(){
  put('profileRingCount',total.toLocaleString());put('profileWins',m.wins.toLocaleString());put('profileLosses',m.losses.toLocaleString());put('profileEven',even.toLocaleString());
  const w=total?100*m.wins/total:0,l=total?100*(m.wins+m.losses)/total:0;
  el('profileRing').style.background=total?`conic-gradient(var(--profile-win) 0% ${w}%,var(--profile-loss) ${w}% ${l}%,var(--profile-even) ${l}% 100%)`:'var(--rule2)';
- const counts=new Map();closedTrades(trades).forEach(t=>{const symbol=String(t.symbol||'').trim().toUpperCase();if(symbol)counts.set(symbol,(counts.get(symbol)||0)+1)});
+ const counts=new Map();closedTrades(trades).forEach(t=>{const symbol=String(t.symbol||'').trim().toUpperCase().replace(/\s+CONVERTED AT\s+[\d.,]+\s*$/i,'').replace(/\s*\(\s*(?:(?:[A-Z]{0,3}\$|[€£¥])?\s*\d+(?:[.,]\d+)?\s*(?:CONTRACTS?)?|24\s*HOURS?|ALL\s+SESSIONS)\s*\)\s*$/i,'').replace(/\s+/g,' ').trim();if(symbol)counts.set(symbol,(counts.get(symbol)||0)+1)});
  const ranks=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5), root=el('profileRanks');root.replaceChildren();
  if(!ranks.length){const p=document.createElement('p');p.className='profile-empty';p.textContent='Your most traded instruments will appear here once you add trades.';root.append(p);}
  ranks.forEach(([symbol,count],i)=>{const row=document.createElement('div');row.className='profile-rank';row.innerHTML='<span></span><div><b></b><div class="profile-track"><i></i></div></div><small></small>';row.children[0].textContent=String(i+1).padStart(2,'0');row.querySelector('b').textContent=symbol;row.querySelector('i').style.width=(100*count/ranks[0][1])+'%';row.querySelector('small').textContent=count+' '+(count===1?'trade':'trades');root.append(row);});
