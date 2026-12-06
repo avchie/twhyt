@@ -3445,7 +3445,7 @@ function importCSV(e){
   function detectOrder(values){let dmy=0,mdy=0;values.forEach(v=>{let m=String(v||"").trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(!m)return;let a=+m[1],b=+m[2];if(a>12&&b<=12)dmy++;if(b>12&&a<=12)mdy++});return mdy>dmy?"MDY":"DMY"}
   function normaliseDate(v,order){
     if(v instanceof Date&&!Number.isNaN(v.getTime()))return `${v.getFullYear()}-${pad(v.getMonth()+1)}-${pad(v.getDate())}`;
-    if(typeof v==="number"&&v>20000){let d=new Date(Date.UTC(1899,11,30)+v*86400000);return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`}
+    if((typeof v==="number"||/^\d{5}(?:\.\d+)?$/.test(String(v)))&&Number(v)>20000&&Number(v)<100000){let d=new Date(Date.UTC(1899,11,30)+v*86400000);return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`}
     let s=String(v||"").trim();if(!s||/^\d{1,2}:\d{2}/.test(s)||/^\d+(?:\.\d+)?$/.test(s))return null;
     let m=s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})(?:[T\s].*)?$/);if(m)return iso(m[1],m[2],m[3]);
     m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})(?:[T\s].*)?$/);if(m){let a=+m[1],b=+m[2],y=+m[3];if(a>12)return iso(y,b,a);if(b>12)return iso(y,a,b);return order==="MDY"?iso(y,a,b):iso(y,b,a)}
@@ -3461,13 +3461,13 @@ function importCSV(e){
     // cause the first header row to be omitted by a spreadsheet reader. Detect the real
     // header instead of assuming row 1 is always it.
     let aliases={
-      date:["closedatetime","closedate","closingdate","dateclosed","closedon","closingdatetime","closedat","exitdatetime","exitdate","dateutc","textdate","tradedate","executiondate","filldate","transactiondate","settlementdate","bookingdate","datetime","date","timestamp","filledat","opendate","entrydate","closetime","exittime","executiontime","tradetime","time","opentime","entrytime"],
+      date:["closedatetime","closedtime","closedate","closingdate","dateclosed","closedon","closingdatetime","closedat","exitdatetime","exitdate","dateutc","textdate","tradedate","executiondate","filldate","transactiondate","settlementdate","bookingdate","datetime","date","timestamp","filledat","opendate","entrydate","closetime","exittime","executiontime","tradetime","time","opentime","openingtime","entrytime"],
       symbol:["symbol","ticker","instrument","market","marketname","asset","product","futures","contract","pair","security","description","instrumentname","tradingsymbol","securitysymbol","stock","assetname","contractname","marketdescription"],
       side:["side","direction","buysell","position","tradetype","action","positionside","positiondirection","tradedirection","tradeside","orderside","buyorsell","longshort","type","buysellindicator","buyselltype","longorshort","positiontype","orderdirection","transactionside"],
       entry:["entry","entryprice","avgentryprice","averageentryprice","open","openprice","openlevel","pricein","openingprice","fillprice","averageopenprice","avgopenprice","buyprice","entrylevel","entryrate","openrate","priceentry"],
-      exit:["exit","exitprice","avgcloseprice","averagecloseprice","close","closeprice","closelevel","priceout","closingprice","averageexitprice","avgexitprice","exitlevel","exitrate","closerate","priceexit"],
-      size:["size","quantity","qty","closingqtycont","closingqty","closedqty","units","volume","contracts","contractsize","amount","tradequantity","positionsize","shares","lots","numberofshares","filledquantity","filledqty","tradevolume"],
-      pnl:["profitandloss","profitloss","realizedpnl","realisedpnl","realizedprofit","realisedprofit","pnl","plamount","netpnl","netprofit","pl","profit","closedpnl","realizedpnlaud","realisedpnlaud","pnlaud","netpnlaud","netprofitloss","netprofitandloss","realizedprofitloss","realisedprofitloss","realizedprofitandloss","realisedprofitandloss","netrealizedpnl","netrealisedpnl","tradepnl","tradeprofit","profitamount","netpl","realizedpl","realisedpl","closedprofit","closedprofitloss","netresult","grosspnl","grossprofitloss"],
+      exit:["exit","exitprice","avgcloseprice","averagecloseprice","averageclosingprice","avgclosingprice","close","closeprice","closelevel","priceout","closingprice","averageexitprice","avgexitprice","exitlevel","exitrate","closerate","priceexit"],
+      size:["size","quantity","qty","closingqtycont","closingqty","closedqty","closedamount","units","volume","contracts","contractsize","amount","tradequantity","positionsize","shares","lots","numberofshares","filledquantity","filledqty","tradevolume"],
+      pnl:["realizedpnlaud","realisedpnlaud","netpnlaud","netrealizedpnl","netrealisedpnl","netpnl","netprofitloss","netprofitandloss","netprofit","netpl","netresult","realizedpnl","realisedpnl","profitandloss","profitloss","realizedpnl","realisedpnl","realizedprofit","realisedprofit","pnl","plamount","netpnl","netprofit","pl","profit","closedpnl","realizedpnlaud","realisedpnlaud","pnlaud","netpnlaud","netprofitloss","netprofitandloss","realizedprofitloss","realisedprofitloss","realizedprofitandloss","realisedprofitandloss","netrealizedpnl","netrealisedpnl","tradepnl","tradeprofit","profitamount","netpl","realizedpl","realisedpl","closedprofit","closedprofitloss","netresult","grosspnl","grossprofitloss"],
       fee:["fee","fees","commission","commissions","tradingfee","tradingfees","transactionfee","feeaud","commissionaud","brokerage","commissionfee","totalfees","totalcommission","executionfee"]
     };
 
@@ -3514,12 +3514,15 @@ function importCSV(e){
     }
     let idx={};Object.keys(aliases).forEach(k=>idx[k]=col(k));
     let required=["date","pnl"],missing=required.filter(k=>idx[k]<0);
-    if(missing.length)return siteNotice("Importing error.");
+    if(missing.length)return siteNotice("Import failed: missing recognised "+missing.join(" and ")+" column(s).");
+    const pnlHeader=matchHeaders[idx.pnl];
+    const pnlAlreadyNet=/^(?:net|realized|realised)/.test(pnlHeader);
 
     let transactionType=headers.indexOf("transactiontype"),summaryCol=headers.indexOf("summary"),dateUtcCol=headers.indexOf("dateutc"),referenceCol=headers.indexOf("reference"),uidCol=headers.indexOf("uid"),statusCol=headers.indexOf("status");
     const dateCols=[...new Set(aliases.date.flatMap(a=>headers.map((h,i)=>h===a||matchHeaders[i]===a||h.replace(/utc[+-]?\d+$/i,"")===a?i:-1).filter(i=>i>=0)))];
     const dateOrders=new Map(dateCols.map(i=>[i,detectOrder(rows.slice(1).map(x=>x[i]))]));
     let imported=[],skipped=0;
+    const netTradeKeys=new Set();
 
     rows.slice(1).forEach((x,rowNo)=>{
       const tt=transactionType>=0?String(x[transactionType]??"").trim().toUpperCase():"";
@@ -3533,25 +3536,31 @@ function importCSV(e){
       let pnl=cleanNum(x[idx.pnl]);if(!date||Number.isNaN(pnl)){skipped++;return}
       const ref=referenceCol>=0?String(x[referenceCol]??"").trim():(uidCol>=0?String(x[uidCol]??"").trim():"");
       const baseKey=[date,ref,marketText,String(x[idx.entry]??""),String(x[idx.exit]??""),String(x[idx.size]??""),pnl,rowNo].join("|");
+      if(pnlAlreadyNet&&!isAdjustment)netTradeKeys.add(baseKey);
       if(isAdjustment){imported.push({date,symbol:(summary||"BROKER ADJUSTMENT").toUpperCase(),side:"adjustment",entry:0,exit:0,size:0,pnl,kind:"adjustment",importKey:baseKey});return}
       let symbol=cleanImportedSymbol(x[idx.symbol]),entry=cleanNum(x[idx.entry]),exit=cleanNum(x[idx.exit]),rawSize=cleanNum(x[idx.size]);
-      let side=resolveTradeSide(x[idx.side],rawSize,entry,exit,pnl);
+      const combined=idx.symbol>=0&&headers[idx.symbol]==="futures"?symbol.match(/^(.*?)\s+(Long|Short)(?:\s*[·•]\s*.*)?$/i):null;
+      if(combined)symbol=combined[1].trim();
+      let side=resolveTradeSide(normaliseTradeSide(x[idx.side])||(combined?combined[2]:""),rawSize,entry,exit,pnl);
       imported.push({date,symbol:symbol.toUpperCase(),side,entry:Number.isNaN(entry)?null:entry,exit:Number.isNaN(exit)?null:exit,size:Number.isNaN(rawSize)?null:Math.abs(rawSize),pnl,kind:"trade",importKey:baseKey+"|trade"});
       // If a broker provides fees as a separate per-position column, include them in net P&L
       // without counting them as another trade. Positive fee values are treated as costs.
-      if(idx.fee>=0){let fee=cleanNum(x[idx.fee]);if(!Number.isNaN(fee)&&fee!==0){let feePnl=fee>0?-fee:fee;imported.push({date,symbol:"TRADING FEE · "+symbol.toUpperCase(),side:"adjustment",entry:0,exit:0,size:0,pnl:feePnl,kind:"adjustment",importKey:baseKey+"|fee|"+feePnl})}}
+      if(idx.fee>=0&&!pnlAlreadyNet){let fee=cleanNum(x[idx.fee]);if(!Number.isNaN(fee)&&fee!==0){let feePnl=fee>0?-fee:fee;imported.push({date,symbol:"TRADING FEE · "+symbol.toUpperCase(),side:"adjustment",entry:0,exit:0,size:0,pnl:feePnl,kind:"adjustment",importKey:baseKey+"|fee|"+feePnl})}}
     });
 
+    const beforeCleanup=trades.length;
+    trades=trades.filter(t=>!(t.kind==="adjustment"&&t.importKey&&netTradeKeys.has(t.importKey.split("|fee|")[0])&&t.importKey.includes("|fee|")));
+    const removedLegacyFees=beforeCleanup-trades.length;
     const existingByKey=new Map(trades.filter(t=>t.importKey).map(t=>[t.importKey,t]));
     let repaired=0;
     imported.forEach(t=>{const old=existingByKey.get(t.importKey);if(old&&!normaliseTradeSide(old.side)&&normaliseTradeSide(t.side)){old.side=t.side;repaired++;}});
     const existingKeys=new Set(existingByKey.keys());
     imported=imported.filter(t=>!t.importKey||!existingKeys.has(t.importKey));
-    trades=trades.concat(imported);if(imported.length||repaired)saveLocalTrades();
+    trades=trades.concat(imported);if(imported.length||repaired||removedLegacyFees)saveLocalTrades();
     if(imported.length){let newest=imported.map(x=>x.date).sort().pop(),[y,m]=newest.split("-").map(Number);shownYear=y;shownMonth=m-1;tradePage=1}
     refresh();
     const tc=closedTrades(imported).length,ac=imported.filter(x=>x.kind==="adjustment").length;
-    siteNotice(imported.length||repaired?"Import successful.":"No new valid trades found.");
+    siteNotice(imported.length||repaired||removedLegacyFees?`Import successful: ${tc} trades, ${ac} adjustments.${skipped?` ${skipped} rows skipped.`:""}`:skipped?`No new valid trades found. ${skipped} rows skipped (invalid date/P&L or non-trade records).`:"No new valid trades found (possibly already imported).");
   }
 
   let r=new FileReader();
@@ -3559,12 +3568,12 @@ function importCSV(e){
     try{
       let bytes=new Uint8Array(r.result),isZip=bytes.length>4&&bytes[0]===0x50&&bytes[1]===0x4b;
       if(isZip||/\.xls$/i.test(f.name)){
-        if(typeof XLSX==="undefined")return siteNotice("Importing error.");
+        if(typeof XLSX==="undefined")return siteNotice("Import failed: spreadsheet reader unavailable. Reload the page or try CSV.");
         let wb=XLSX.read(r.result,{type:"array",cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:"",raw:true});processRows(rows);
       }else{
         let text=new TextDecoder("utf-8").decode(bytes);const candidates=[",",";","\t"].map(d=>parseCSV(text,d));processRows(candidates.sort((a,b)=>Math.max(0,...b.slice(0,15).map(r=>r.length))-Math.max(0,...a.slice(0,15).map(r=>r.length)))[0]);
       }
-    }catch(err){console.error(err);siteNotice("Importing error.")}
+    }catch(err){console.error(err);siteNotice("Import failed: unable to read this file.")}
   };
   r.onerror=()=>siteNotice("Importing error.");
   r.readAsArrayBuffer(f);e.target.value="";
